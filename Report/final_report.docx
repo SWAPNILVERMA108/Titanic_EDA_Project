@@ -1,0 +1,341 @@
+# Titanic Dataset Exploratory Data Analysis (EDA) Report
+
+# 1. Introduction
+
+The Titanic dataset is one of the most popular datasets used in Data Science and Machine Learning. It contains information about passengers aboard the RMS Titanic, which sank on April 15, 1912, after colliding with an iceberg.
+
+This project performs Exploratory Data Analysis (EDA) on the Titanic dataset to identify the factors affecting passenger survival. Various data analysis and visualization techniques are used to discover hidden patterns and relationships in the dataset.
+
+---
+
+# 2. Objective
+
+The main objectives of this project are:
+
+* To understand the structure of the Titanic dataset
+* To perform data cleaning and preprocessing
+* To analyze passenger survival patterns
+* To visualize relationships between different features
+* To generate meaningful insights from the dataset
+
+---
+
+# 3. Dataset Information
+
+Dataset Name: Titanic Dataset
+
+Source: Kaggle
+
+File Name: Titanic-Dataset.csv
+
+Number of Rows: 891
+
+Number of Columns: 12
+
+---
+
+# 4. Technologies Used
+
+The following technologies and libraries were used in this project:
+
+* Python
+* Pandas
+* NumPy
+* Matplotlib
+* Seaborn
+* Jupyter Notebook
+* GitHub
+
+---
+
+# 5. Dataset Features Description
+
+| Column Name | Description                       |
+| ----------- | --------------------------------- |
+| PassengerId | Unique ID of each passenger       |
+| Survived    | Survival status (0 = No, 1 = Yes) |
+| Pclass      | Passenger class                   |
+| Name        | Name of passenger                 |
+| Sex         | Gender of passenger               |
+| Age         | Age of passenger                  |
+| SibSp       | Number of siblings/spouses aboard |
+| Parch       | Number of parents/children aboard |
+| Ticket      | Ticket number                     |
+| Fare        | Ticket fare                       |
+| Cabin       | Cabin number                      |
+| Embarked    | Port of embarkation               |
+
+---
+
+# 6. Data Loading
+
+The dataset was loaded into the Jupyter Notebook using the Pandas library.
+
+Python Code:
+
+import pandas as pd
+
+df = pd.read_csv("../Dataset/Titanic-Dataset.csv")
+
+---
+
+# 7. Initial Data Exploration
+
+Several functions were used to understand the dataset structure:
+
+* df.head()
+* df.tail()
+* df.info()
+* df.describe()
+* df.shape
+* df.columns
+
+These functions helped identify:
+
+* Total records
+* Data types
+* Missing values
+* Statistical information
+
+---
+
+# 8. Data Cleaning
+
+Data cleaning is one of the most important steps in EDA.
+
+The following preprocessing steps were performed:
+
+## 8.1 Handling Missing Values
+
+Missing values were identified using:
+
+df.isnull().sum()
+
+### Age Column
+
+Missing Age values were filled using the median value.
+
+df['Age'].fillna(df['Age'].median(), inplace=True)
+
+### Embarked Column
+
+Missing Embarked values were filled using mode.
+
+df['Embarked'].fillna(df['Embarked'].mode()[0], inplace=True)
+
+### Cabin Column
+
+The Cabin column contained too many missing values, so it was removed.
+
+df.drop(columns='Cabin', inplace=True)
+
+---
+
+## 8.2 Removing Duplicate Values
+
+Duplicate rows were removed using:
+
+df.drop_duplicates(inplace=True)
+
+---
+
+# 9. Exploratory Data Analysis
+
+Several visualizations were created to analyze the dataset.
+
+---
+
+# 9.1 Survival Count Analysis
+
+A countplot was used to analyze the number of passengers who survived and those who did not survive.
+
+Observation:
+
+* More passengers died than survived.
+
+---
+
+# 9.2 Gender vs Survival Analysis
+
+A countplot was used to compare survival rates based on gender.
+
+Observation:
+
+* Female passengers had a much higher survival rate than male passengers.
+
+---
+
+# 9.3 Passenger Class vs Survival
+
+Passenger survival was analyzed according to passenger class.
+
+Observation:
+
+* First-class passengers survived more frequently.
+* Third-class passengers had the lowest survival rate.
+
+---
+
+# 9.4 Age Distribution Analysis
+
+A histogram was used to visualize passenger age distribution.
+
+Observation:
+
+* Most passengers were between 20 and 40 years old.
+
+---
+
+# 9.5 Fare Distribution Analysis
+
+The distribution of ticket fare was visualized.
+
+Observation:
+
+* Most passengers paid lower ticket fares.
+* Some extreme outliers were present.
+
+---
+
+# 9.6 Correlation Heatmap
+
+A heatmap was generated to identify relationships between numerical features.
+
+Observation:
+
+* Fare and passenger class showed relationships with survival.
+* Passenger class negatively correlated with survival.
+
+---
+
+# 9.7 Embarked vs Survival Analysis
+
+Passenger survival was analyzed based on embarkation port.
+
+Observation:
+
+* Passengers embarking from certain ports had higher survival rates.
+
+---
+
+# 10. Important Visualizations Used
+
+The following visualizations were included in the project:
+
+* Survival Count Plot
+* Gender vs Survival Plot
+* Passenger Class vs Survival Plot
+* Age Distribution Histogram
+* Fare Distribution Histogram
+* Correlation Heatmap
+* Boxplot for Fare Outliers
+* Pie Chart for Survival Percentage
+
+---
+
+# 11. Key Findings and Insights
+
+The following insights were obtained from the analysis:
+
+1. Female passengers had a significantly higher survival rate than males.
+
+2. First-class passengers survived more compared to second and third-class passengers.
+
+3. Younger passengers had slightly better survival chances.
+
+4. Higher ticket fare was associated with higher survival probability.
+
+5. Most passengers were young adults between 20–40 years old.
+
+6. Passenger class was one of the most important factors affecting survival.
+
+---
+
+# 12. Challenges Faced
+
+During the project, several challenges were encountered:
+
+* Missing values in Age and Cabin columns
+* Presence of outliers in Fare column
+* Data imbalance in survival classes
+
+These issues were handled using appropriate preprocessing techniques.
+
+---
+
+# 13. Future Improvements
+
+This project can be improved further by:
+
+* Applying machine learning algorithms
+* Building a survival prediction model
+* Creating an interactive dashboard
+* Using advanced visualization tools
+* Performing feature engineering
+
+---
+
+# 14. Conclusion
+
+The Titanic EDA project successfully analyzed passenger survival patterns using data cleaning, visualization, and statistical analysis techniques.
+
+The analysis showed that gender, passenger class, age, and fare played important roles in determining passenger survival.
+
+This project helped improve understanding of:
+
+* Data preprocessing
+* Exploratory Data Analysis
+* Data visualization
+* Insight generation
+* Python libraries used in Data Science
+
+---
+
+# 15. References
+
+* Kaggle Titanic Dataset
+* Pandas Documentation
+* Seaborn Documentation
+* Matplotlib Documentation
+* Python Official Documentation
+
+---
+
+# 16. Project Folder Structure
+
+Titanic_EDA_Project/
+│
+├── Dataset/
+│   └── Titanic-Dataset.csv
+│
+├── Notebook/
+│   └── eda_analysis.ipynb
+│
+├── Image/
+│   ├── survival_count.png
+│   ├── gender_survival.png
+│   ├── heatmap.png
+│   └── fare_distribution.png
+│
+├── Report/
+│   └── final_report.pdf
+│
+└── README.md
+
+---
+
+# 17. Final Result
+
+This project successfully demonstrated:
+
+* Data cleaning
+* Data analysis
+* Visualization techniques
+* Statistical understanding
+* GitHub project management
+
+The project serves as a strong beginner-level Data Analytics and Data Science portfolio project.
+
+---
+
+# Thank You
